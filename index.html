@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clario is a premium digital growth agency delivering unmatched results through innovative strategies, cinematic creative, and aggressive scaling.">
+  <meta name="keywords" content="digital agency, growth marketing, social media, video production, meta ads, branding, SEO">
+  <meta name="author" content="Clario">
+  <meta property="og:title" content="Clario — Premium Digital Growth Agency">
+  <meta property="og:description" content="Practical strategies and premium creative that give you the unfair advantage in the digital age.">
+  <meta property="og:image" content="https://yourdomain.com/og-image.jpg">
+  <meta property="og:url" content="https://yourdomain.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clario — Premium Digital Growth Agency">
+  <meta name="twitter:description" content="Practical strategies and premium creative that give you the unfair advantage in the digital age.">
+  <meta name="twitter:image" content="https://yourdomain.com/og-image.jpg">
+  <title>Clario — Premium Digital Growth Agency</title>
+  <!-- Favicon -->
+  <link rel="icon" href="https://framerusercontent.com/images/kfr22D0Qv3mI1P3l0X8c3Q.png" type="image/png">
+  <link rel="apple-touch-icon" href="https://framerusercontent.com/images/kfr22D0Qv3mI1P3l0X8c3Q.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --royal: #0d1425;
+      --royal-deep: #060c18;
+      --swan: #f5f0e9;
+      --primary: #ef4444;
+      --primary-light: #f87171;
+      --dark: #1C212E;
+      --green: #16BF78;
+      --grey-light: #CDD9ED;
+      --grey: #6C7486;
+      --grey-dark: #3F4656;
+      --sand: #fbbf24;
+      --sand-light: #fbbf24;
+    }
+    [data-theme="light"] {
+      --royal: #f8fafc;
+      --royal-deep: #ffffff;
+      --swan: #1e293b;
+      --primary: #dc2626;
+      --primary-light: #ef4444;
+      --dark: #f1f5f9;
+      --green: #16a34a;
+      --grey-light: #1e293b;
+      --grey: #64748b;
+      --grey-dark: #94a3b8;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #060c18 0%, #0a0f1f 40%, #0d1425 100%);
+      color: var(--swan);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.6s ease, color 0.6s ease;
+      position: relative;
+      isolation: isolate;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(239,68,68,0.06) 0%, transparent 60%),
+        radial-gradient(circle at 70% 80%, rgba(59,130,246,0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -2;
+      opacity: 0.75;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(15,20,40,0.35) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+      mix-blend-mode: multiply;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 5vw;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(15, 28, 58, 0.28);
+      backdrop-filter: blur(60px) saturate(180%);
+      -webkit-backdrop-filter: blur(60px) saturate(180%);
+      border-bottom: 1px solid rgba(245, 240, 233, 0.06);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5);
+      transition: background 0.4s ease;
+    }
+    [data-theme="light"] header {
+      background: rgba(255, 255, 255, 0.82);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4vw;
+    }
+    .logo {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--swan);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-weight: 500;
+      opacity: 0.85;
+      transition: opacity 0.3s;
+    }
+    .nav-links a:hover {
+      opacity: 1;
+    }
+    .nav-links .cta-btn {
+      background: transparent;
+      color: var(--swan);
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(245, 240, 233, 0.3);
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.4s;
+    }
+    .nav-links .cta-btn:hover {
+      background: rgba(245, 240, 233, 0.1);
+      border-color: var(--swan);
+    }
+    [data-theme="light"] .nav-links .cta-btn {
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+    [data-theme="light"] .nav-links .cta-btn:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--swan);
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+    .theme-toggle:hover {
+      opacity: 1;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--swan);
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 28, 58, 0.95);
+      backdrop-filter: blur(60px);
+      padding: 2rem 0;
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+    .mobile-menu.active {
+      display: flex;
+    }
+    main {
+      flex: 1;
+      margin-top: 120px;
+    }
+    section {
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 10rem 0 8rem;
+      background: linear-gradient(to bottom, var(--royal), var(--royal-deep));
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-text {
+      text-align: center;
+    }
+    .hero-text h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-text .subtitle {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+    }
+    .hero .order {
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 5rem;
+        text-align: left;
+      }
+      .hero-text {
+        text-align: left;
+      }
+      .hero-text .subtitle {
+        margin-left: 0;
+        margin-right: auto;
+      }
+      .hero .order {
+        margin: 0;
+      }
+    }
+    @media (min-width: 1025px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1.3fr;
+      }
+    }
+    .order {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      border: 0;
+      background: var(--dark);
+      position: relative;
+      height: 63px;
+      width: 280px;
+      padding: 0;
+      outline: none;
+      cursor: pointer;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .order span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      top: 19px;
+      line-height: 24px;
+      color: var(--swan);
+      font-size: 16px;
+      font-weight: 500;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+    .order span.success {
+      opacity: 0;
+    }
+    .order span.success svg {
+      width: 12px;
+      height: 10px;
+      display: inline-block;
+      vertical-align: top;
+      fill: none;
+      margin: 7px 0 0 4px;
+      stroke: var(--green);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 16px;
+      stroke-dashoffset: 16px;
+      transition: stroke-dashoffset 0.3s ease;
+    }
+    .order:active {
+      transform: scale(0.96);
+    }
+    .order .lines {
+      opacity: 0;
+      position: absolute;
+      height: 3px;
+      background: var(--swan);
+      border-radius: 2px;
+      width: 12px;
+      top: 30px;
+      left: 100%;
+      box-shadow: 24px 0 0 var(--swan), 48px 0 0 var(--swan), 72px 0 0 var(--swan), 96px 0 0 var(--swan), 120px 0 0 var(--swan), 144px 0 0 var(--swan);
+    }
+    .order .rocket {
+      width: 60px;
+      height: 70px;
+      position: absolute;
+      left: 100%;
+      top: -4px;
+      z-index: 2;
+      transform: translateX(35px);
+    }
+    .order .rocket-body {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--swan), var(--grey-light));
+      position: absolute;
+      bottom: 10px;
+      left: 5px;
+      border-radius: 10px 10px 5px 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .order .rocket-nose {
+      width: 0;
+      height: 0;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-bottom: 25px solid var(--primary);
+      position: absolute;
+      top: -18px;
+      left: 0px;
+    }
+    .order .rocket-window {
+      width: 20px;
+      height: 20px;
+      background: var(--dark);
+      border-radius: 50%;
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      border: 4px solid var(--primary-light);
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+    }
+    .order .rocket-fin-left {
+      width: 0;
+      height: 0;
+      border-top: 20px solid transparent;
+      border-bottom: 20px solid transparent;
+      border-right: 20px solid var(--primary);
+      position: absolute;
+      bottom: 10px;
+      left: -10px;
+    }
+    .order .rocket-fin-right {
+      width: 0;
+      height: 0;
+      border-top: 20px solid transparent;
+      border-bottom: 20px solid transparent;
+      border-left: 20px solid var(--primary);
+      position: absolute;
+      bottom: 10px;
+      right: -10px;
+    }
+    .order .rocket-flame {
+      width: 30px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--sand), var(--primary), transparent);
+      position: absolute;
+      bottom: -35px;
+      left: 15px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      opacity: 0;
+      filter: blur(2px);
+    }
+    .order .box {
+      width: 21px;
+      height: 21px;
+      right: 100%;
+      top: 21px;
+      background: linear-gradient(var(--sand-light), var(--sand));
+      border-radius: 4px;
+      position: absolute;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .order .box:before, .order .box:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10px;
+    }
+    .order .box:before { height: 3px; background: rgba(0,0,0,0.1); }
+    .order .box:after { height: 1px; background: rgba(0,0,0,0.15); }
+    .order.animate .default { opacity: 0; }
+    .order.animate .success { opacity: 1; transition-delay: 2.8s; }
+    .order.animate .success svg { stroke-dashoffset: 0; transition-delay: 3s; }
+    .order.animate .rocket { animation: rocket-move 3.5s ease forwards; }
+    .order.animate .rocket-flame { animation: flame-burst 3.5s ease forwards; }
+    .order.animate .lines { animation: lines-move 3.5s ease forwards; opacity: 1; }
+    .order.animate .box { animation: box-deliver 3.5s ease forwards; }
+    @keyframes rocket-move {
+      0% { transform: translateX(35px); }
+      15% { transform: translateX(-140px); }
+      35% { transform: translateX(-90px); }
+      60% { transform: translateX(-200px); }
+      100% { transform: translateX(35px); }
+    }
+    @keyframes flame-burst {
+      0%, 15% { opacity: 0; transform: scaleY(0.3); }
+      20%, 65% { opacity: 1; transform: scaleY(1.5) scaleX(1.3); }
+      75%, 100% { opacity: 0; transform: scaleY(0); }
+    }
+    @keyframes lines-move {
+      0%, 15% { opacity: 0; }
+      20%, 60% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(-350px); }
+    }
+    @keyframes box-deliver {
+      8%, 18% { transform: translateX(60px); opacity: 1; }
+      40% { transform: translateX(140px); opacity: 1; }
+      45% { transform: translateX(140px); opacity: 0; }
+      46%, 100% { transform: translateX(0); opacity: 0; }
+    }
+    .video-collage {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4rem;
+    }
+    .video-card {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+      border: 1px solid rgba(245, 240, 233, 0.1);
+      background: rgba(10, 20, 40, 0.4);
+      transition: all 0.5s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-10px) scale(1.03);
+    }
+    .video-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 32px;
+    }
+    .video-card.large {
+      grid-column: span 2;
+    }
+    #about {
+      padding: 4rem 0;
+    }
+    #about .about-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+    #about .about-subtitle {
+      font-size: 1.4rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      text-align: center;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .about-text-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .about-text-grid .separator {
+      display: none;
+    }
+    .about-text-grid .left, .about-text-grid .right {
+      text-align: center;
+    }
+    .about-media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-media-item {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      aspect-ratio: 4/3;
+    }
+    .about-media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #featured {
+      padding: 4rem 0;
+    }
+    #featured .featured-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+    .carousel-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 1.5rem auto;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent 0%, black 12.5%, black 87.5%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12.5%, black 87.5%, transparent 100%);
+    }
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scroll linear infinite;
+    }
+    .carousel-top .carousel-track { animation-duration: 70s; animation-direction: reverse; }
+    .carousel-bottom .carousel-track { animation-duration: 80s; animation-direction: normal; }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .carousel-card {
+      width: 300px;
+      height: 420px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: #000;
+    }
+    .carousel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .carousel-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .carousel-title {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .carousel-instructor {
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+    #pricing {
+      padding: 8rem 0;
+    }
+    .pricing-title {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(8rem, 18vw, 20rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.05);
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 1;
+    }
+    .pricing-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      flex: 1 1 900px;
+      max-width: 1100px;
+    }
+    .pricing-card {
+      background: rgba(20, 25, 40, 0.6);
+      backdrop-filter: blur(60px) saturate(180%);
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+      transition: all 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .pricing-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 60px 120px rgba(0,0,0,0.9);
+    }
+    .pricing-card.popular {
+      background: rgba(30, 35, 55, 0.75);
+      border-color: rgba(255,255,255,0.25);
+      transform: scale(1.04);
+    }
+    .pricing-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      opacity: 0.95;
+    }
+    .pricing-card .price {
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+    .pricing-card .monthly { display: block; }
+    .pricing-card .yearly { display: none; }
+    .pricing-card ul {
+      list-style: none;
+      margin: 1.2rem 0 1.8rem;
+      padding: 0;
+      flex-grow: 1;
+    }
+    .pricing-card li {
+      font-size: 0.98rem;
+      margin-bottom: 0.9rem;
+      opacity: 0.92;
+      line-height: 1.4;
+    }
+    .pricing-card .btn {
+      width: 100%;
+      padding: 1.1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: var(--dark);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .pricing-card.popular .btn {
+      background: white;
+      color: black;
+    }
+    .pricing-card .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+    /* ── Modern Animated Toggle ── */
+    .pricing-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 1400px;
+      margin: 2.5rem auto 1rem;
+      padding: 1rem 1.8rem;
+      gap: 1.8rem;
+      font-size: 1.15rem;
+      background: rgba(20,25,40,0.4);
+      border-radius: 24px;
+      border: 1px solid rgba(245,240,233,0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .pricing-controls span {
+      white-space: nowrap;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 62px;
+      height: 32px;
+      cursor: pointer;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, #4b5563, #6b7280);
+      transition: all 0.42s cubic-bezier(0.4,0,0.2,1);
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      transition: all 0.42s cubic-bezier(0.68,-0.55,0.265,1.55);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.8);
+    }
+    .toggle-switch:hover .toggle-slider {
+      box-shadow: 0 0 20px rgba(239,68,68,0.25);
+      transform: scale(1.07);
+    }
+    input:checked + .toggle-slider {
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      box-shadow: 0 0 25px rgba(239,68,68,0.45);
+    }
+    input:checked + .toggle-slider:before {
+      transform: translateX(30px);
+      box-shadow: 0 4px 14px rgba(239,68,68,0.55), inset 0 1px 3px rgba(255,255,255,0.9);
+      animation: knobPulse 2.3s infinite ease-in-out;
+    }
+    @keyframes knobPulse {
+      0%, 100% { transform: translateX(30px) scale(1); }
+      50% { transform: translateX(30px) scale(1.09); }
+    }
+    #billing-toggle:checked ~ span:last-child {
+      color: var(--primary);
+      font-weight: 600;
+      text-shadow: 0 0 12px rgba(239,68,68,0.45);
+    }
+    @media (max-width: 1024px) {
+      .pricing-controls {
+        justify-content: center;
+        margin: 2rem auto;
+      }
+      .pricing-wrapper {
+        flex-direction: column;
+      }
+      .pricing-grid {
+        max-width: 700px;
+      }
+    }
+    #services {
+      padding: 6rem 0;
+    }
+    #services .services-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .service-card {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(20, 25, 40, 0.4);
+      border-radius: 32px;
+      border: 1px solid rgba(245, 240, 233, 0.1);
+      transition: transform 0.5s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-15px);
+    }
+    #case-studies {
+      padding: 6rem 0;
+    }
+    #case-studies .case-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .case-study {
+      background: rgba(20, 25, 40, 0.6);
+      backdrop-filter: blur(60px) saturate(180%);
+      border-radius: 32px;
+      border: 1px solid rgba(245, 240, 233, 0.1);
+      padding: 2rem;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      max-width: 1200px;
+      margin: 0 auto;
+      transition: transform 0.5s ease;
+    }
+    .case-study:hover {
+      transform: translateY(-10px);
+    }
+    .case-study h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .case-study p {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+    .case-study .metrics {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 1.5rem;
+    }
+    .case-study .metric {
+      text-align: center;
+    }
+    .case-study .metric-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .case-study .metric-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    #testimonials {
+      padding: 6rem 0;
+    }
+    #testimonials .testimonials-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: rgba(20, 25, 40, 0.6);
+      backdrop-filter: blur(60px) saturate(180%);
+      border-radius: 32px;
+      border: 1px solid rgba(245, 240, 233, 0.1);
+      padding: 2rem;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      text-align: center;
+      transition: transform 0.5s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+    }
+    .testimonial-card .quote {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .testimonial-card .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--primary-light);
+    }
+    .testimonial-card .name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .testimonial-card .title {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    #how-we-work {
+      padding: 8rem 0;
+      background: var(--royal-deep);
+    }
+    #how-we-work .section-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 4rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .process-step {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(20, 25, 40, 0.4);
+      border-radius: 32px;
+      border: 1px solid rgba(245, 240, 233, 0.1);
+      backdrop-filter: blur(20px);
+      transition: transform 0.5s ease;
+    }
+    .process-step:hover {
+      transform: translateY(-15px);
+    }
+    .step-number {
+      font-size: 4rem;
+      font-weight: 900;
+      opacity: 0.2;
+      margin-bottom: 1rem;
+    }
+    .process-step h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .process-step p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    #portfolio {
+      padding: 10rem 0;
+      background: var(--royal-deep);
+    }
+    #portfolio .section-title {
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 5rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.5rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    .portfolio-item {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .portfolio-item:hover {
+      transform: translateY(-20px) scale(1.02);
+      box-shadow: 0 50px 120px rgba(0,0,0,0.9);
+    }
+    .portfolio-item img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .portfolio-item:hover img {
+      transform: scale(1.1);
+    }
+    .portfolio-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+      padding: 3rem 2rem 2rem;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+    .portfolio-item:hover .portfolio-overlay {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .portfolio-overlay h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .portfolio-overlay p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+    .portfolio-overlay .view-project {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .portfolio-overlay .view-project:hover {
+      background: var(--primary-light);
+      transform: translateY(-3px);
+    }
+    #faq {
+      padding: 8rem 0 8rem;
+      background: var(--royal-deep);
+    }
+    #faq .faq-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .faq-accordion {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: rgba(20, 25, 40, 0.6);
+      backdrop-filter: blur(60px) saturate(180%);
+      border-radius: 20px;
+      border: 1px solid rgba(245, 240, 233, 0.1);
+      margin-bottom: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover {
+      transform: translateY(-5px);
+    }
+    .faq-question {
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question::after {
+      content: "▼";
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-question::after {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 1rem;
+      display: none;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    #get-in-touch {
+      padding: 8rem 0;
+      background: var(--royal);
+    }
+    #get-in-touch .section-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(90deg, var(--swan), #e0d9d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    #get-in-touch .subtitle {
+      font-size: 1.4rem;
+      text-align: center;
+      opacity: 0.9;
+      margin-bottom: 4rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .contact-form {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(20, 25, 40, 0.6);
+      backdrop-filter: blur(60px);
+      border-radius: 40px;
+      border: 1px solid rgba(245, 240, 233, 0.1);
+      padding: 3rem;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .form-group-full {
+      grid-column: span 2;
+    }
+    .contact-form label {
+      display: block;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 1.4rem 1.8rem;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 240, 233, 0.2);
+      background: rgba(10, 20, 40, 0.4);
+      color: var(--swan);
+      font-size: 1.1rem;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: rgba(245, 240, 233, 0.4);
+    }
+    .contact-form textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+    .contact-form button {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, var(--royal), #0a1428);
+      color: var(--swan);
+      font-size: 1.4rem;
+      font-weight: 700;
+      padding: 1.4rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 12px 40px rgba(10, 20, 40, 0.8);
+      margin-top: 1rem;
+    }
+    .contact-form button:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(90deg, #0a1428, var(--royal));
+      box-shadow: 0 25px 60px rgba(10, 20, 40, 1);
+    }
+    #back-to-top {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      z-index: 998;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    #back-to-top:hover {
+      transform: translateY(-8px);
+      background: var(--primary-light);
+    }
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--royal-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .preloader-logo {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: var(--swan);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    footer {
+      background: rgba(15, 28, 58, 0.4);
+      backdrop-filter: blur(60px) saturate(180%);
+      -webkit-backdrop-filter: blur(60px) saturate(180%);
+      padding: 4rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(245, 240, 233, 0.1);
+    }
+    footer .container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    footer .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+    footer .social-links a {
+      font-size: 1.6rem;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+    footer .social-links a:hover {
+      opacity: 1;
+    }
+    footer .copyright {
+      opacity: 0.6;
+      font-size: 1rem;
+    }
+    .portfolio-lightbox,
+    .modal-overlay,
+    .thankyou-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(20px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .portfolio-lightbox.active,
+    .modal-overlay.active,
+    .thankyou-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+    .lightbox-content,
+    .modal,
+    .thankyou {
+      max-width: 1200px;
+      width: 100%;
+      background: var(--royal-deep);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+      transform: scale(0.95);
+      transition: transform 0.4s ease;
+    }
+    .portfolio-lightbox.active .lightbox-content,
+    .modal-overlay.active .modal,
+    .thankyou-overlay.active .thankyou {
+      transform: scale(1);
+    }
+    .lightbox-img {
+      width: 100%;
+      height: 70vh;
+      object-fit: cover;
+    }
+    .lightbox-info {
+      padding: 3rem;
+    }
+    .lightbox-info h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .lightbox-info .client {
+      font-size: 1.3rem;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+    }
+    .lightbox-info p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 3rem;
+      color: var(--swan);
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .lightbox-close:hover {
+      opacity: 1;
+    }
+    .modal h2,
+    .thankyou h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 1.2rem 1.6rem;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 240, 233, 0.2);
+      background: rgba(10, 20, 40, 0.4);
+      color: var(--swan);
+      font-size: 1.1rem;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: rgba(245, 240, 233, 0.4);
+    }
+    .form-group input::placeholder {
+      color: rgba(245, 240, 233, 0.6);
+    }
+    .modal button[type="submit"] {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, var(--royal), #0a1428);
+      color: var(--swan);
+      font-size: 1.4rem;
+      font-weight: 700;
+      padding: 1.2rem 3rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 12px 40px rgba(10, 20, 40, 0.8);
+      margin-top: 1rem;
+    }
+    .modal button[type="submit"]:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(90deg, #0a1428, var(--royal));
+      box-shadow: 0 25px 60px rgba(10, 20, 40, 1);
+    }
+    .thankyou p {
+      font-size: 1.6rem;
+      opacity: 0.92;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .thankyou .close-btn {
+      font-size: 1.2rem;
+      color: rgba(245, 240, 233, 0.7);
+      cursor: pointer;
+      margin-top: 2rem;
+      display: inline-block;
+    }
+    .thankyou .close-btn:hover {
+      color: var(--swan);
+    }
+    @media (max-width: 1024px) {
+      .carousel-card { width: 280px; height: 400px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .pricing-card { max-width: 700px; margin: 0 auto; padding: 3.5rem 2.5rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .case-study .metrics { flex-direction: column; gap: 2rem; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .lightbox-img { height: 50vh; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 6rem 0; }
+      .hero { padding: 8rem 0 4rem; }
+      .video-collage { grid-template-columns: 1fr; }
+      .video-card.large { grid-column: 1; }
+      .about-media-grid { grid-template-columns: 1fr; }
+      .carousel-card { width: 240px; height: 360px; }
+      .billing-toggle { flex-direction: column; gap: 1rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-group-full { grid-column: span 1; }
+    }
+    @media (max-width: 480px) {
+      nav { padding: 1.5rem 4vw; }
+      .logo { font-size: 1.6rem; }
+      .carousel-card { width: 200px; height: 300px; }
+      .pricing-card { padding: 3rem 2rem; }
+    }
+    .carousel-track:hover { animation-play-state: paused; }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .chat-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .chat-button:hover {
+      background: var(--primary-light);
+    }
+    .chat-modal {
+      display: none;
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      width: 320px;
+      height: 400px;
+      background: var(--royal-deep);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-modal.active {
+      display: flex;
+    }
+    .chat-header {
+      background: var(--primary);
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .chat-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-message {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 18px;
+      max-width: 80%;
+    }
+    .chat-message.user {
+      background: var(--primary-light);
+      color: white;
+      align-self: flex-end;
+    }
+    .chat-message.bot {
+      background: var(--dark);
+      color: var(--swan);
+      align-self: flex-start;
+    }
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid var(--grey-dark);
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--grey);
+      border-radius: 20px;
+      background: var(--royal);
+      color: var(--swan);
+    }
+    .chat-input button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      margin-left: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .chat-input button:hover {
+      background: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader">
+    <div class="preloader-logo">CLARIO</div>
+  </div>
+  <header>
+    <nav class="container">
+      <div class="logo">Clario</div>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#featured">Projects</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+        <a href="#get-in-touch" class="cta-btn">Book a Call</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+      </div>
+      <div class="mobile-menu-btn" id="mobile-menu-btn">☰</div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#featured">Projects</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#get-in-touch" class="cta-btn">Book a Call</a>
+      <button class="theme-toggle" id="mobile-theme-toggle">☀️</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <h1>We’re Changing<br>The Game Forever.</h1>
+            <p class="subtitle">Practical strategies and premium creative that give you the unfair advantage in the digital age.</p>
+            <button class="order" id="truck-btn">
+              <span class="default">Request a consultation</span>
+              <span class="success">Consultation Requested
+                <svg viewBox="0 0 12 10">
+                  <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+                </svg>
+              </span>
+              <div class="box"></div>
+              <div class="rocket">
+                <div class="rocket-nose"></div>
+                <div class="rocket-body"></div>
+                <div class="rocket-window"></div>
+                <div class="rocket-fin-left"></div>
+                <div class="rocket-fin-right"></div>
+                <div class="rocket-flame"></div>
+              </div>
+              <div class="lines"></div>
+            </button>
+          </div>
+          <div class="video-collage">
+            <div class="video-card large">
+              <img src="https://framerusercontent.com/images/O4iYzBWRmqXkyVPfH7v2l8AoHg.webp" alt="Project 1">
+            </div>
+            <div class="video-card">
+              <img src="https://framerusercontent.com/images/mv1LWxnuZeJIKFxNDXE5FkNXAY.webp" alt="Project 2">
+            </div>
+            <div class="video-card">
+              <img src="https://framerusercontent.com/images/Q0S6l267adOU0MXumsTNSHNwpI.webp" alt="Project 3">
+            </div>
+            <div class="video-card">
+              <img src="https://framerusercontent.com/images/siHWWceRD3erMw1HUsXgWdAkaPw.webp" alt="Project 4">
+            </div>
+            <div class="video-card">
+              <img src="https://framerusercontent.com/images/xr7WcnHog8FjYbbrH2AyAGAbUo.webp" alt="Project 5">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="container">
+        <h2 class="about-title">About Us</h2>
+        <p class="about-subtitle">Practical strategies and premium creative that give you the unfair advantage in the digital age.</p>
+        <div class="about-text-grid">
+          <div class="left">
+            <p>Clario is a selective digital growth agency renowned for delivering unmatched results through innovative strategies and premium execution.<br><br>Founded with a focus on dominance, Clario blends advanced marketing systems and elegant creative to create exceptional brand experiences.</p>
+          </div>
+          <div class="separator"></div>
+          <div class="right">
+            <p>Clario is renowned for its luxurious creative and captivating performance, earning recognition for the unique fusion of superior strategy and appealing design.<br><br>As a leader in the premium digital space, the brand continues to combine top-tier systems with beautiful execution.</p>
+          </div>
+        </div>
+        <div class="about-media-grid">
+          <div class="about-media-item">
+            <video autoplay muted loop playsinline>
+              <source src="werd.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="about-media-item">
+            <video autoplay muted loop playsinline>
+              <source src="werd.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="about-media-item">
+            <video autoplay muted loop playsinline>
+              <source src="werd.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="featured">
+      <div class="container">
+        <h2 class="featured-title">Featured Projects</h2>
+        <div class="carousel-container carousel-top">
+          <div class="carousel-track">
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/O4iYzBWRmqXkyVPfH7v2l8AoHg.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Ad Architect</div><div class="carousel-instructor">Justin Lalonde</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/mv1LWxnuZeJIKFxNDXE5FkNXAY.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Art of the Deal</div><div class="carousel-instructor">Luke Alexander</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/Q0S6l267adOU0MXumsTNSHNwpI.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Boxing Fundamentals</div><div class="carousel-instructor">Tony Jeffries</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/siHWWceRD3erMw1HUsXgWdAkaPw.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Detox 101</div><div class="carousel-instructor">Josh Macin</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/xr7WcnHog8FjYbbrH2AyAGAbUo.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Digital Don</div><div class="carousel-instructor">Mike Thurston</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/Lpd6z7tpjuimKzuIDkQ0aTT7qA.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Digital Launchpad</div><div class="carousel-instructor">Iman Gadzhi</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/uAFpbFRsVXPd3YiwYZuSe2uhcBk.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">No-Code Blueprint</div><div class="carousel-instructor">Brett Malinowski</div></div>
+            </div>
+            <!-- Duplicates for seamless loop -->
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/O4iYzBWRmqXkyVPfH7v2l8AoHg.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Ad Architect</div><div class="carousel-instructor">Justin Lalonde</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/mv1LWxnuZeJIKFxNDXE5FkNXAY.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Art of the Deal</div><div class="carousel-instructor">Luke Alexander</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/Q0S6l267adOU0MXumsTNSHNwpI.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Boxing Fundamentals</div><div class="carousel-instructor">Tony Jeffries</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/siHWWceRD3erMw1HUsXgWdAkaPw.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Detox 101</div><div class="carousel-instructor">Josh Macin</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/xr7WcnHog8FjYbbrH2AyAGAbUo.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Digital Don</div><div class="carousel-instructor">Mike Thurston</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/Lpd6z7tpjuimKzuIDkQ0aTT7qA.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Digital Launchpad</div><div class="carousel-instructor">Iman Gadzhi</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/uAFpbFRsVXPd3YiwYZuSe2uhcBk.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">No-Code Blueprint</div><div class="carousel-instructor">Brett Malinowski</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-container carousel-bottom">
+          <div class="carousel-track">
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/ZB0aiasl79XQdMN1uGKJrEoTYc.png" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Web Design Fast Track</div><div class="carousel-instructor">Sam Crawford</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/re3jo4SzRK940fjZJMzHAbdhsE.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">The Winning Store</div><div class="carousel-instructor">Jordan Welch</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/tANvytmqDFwXOAloFjmCy4iLqQ.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">The Perfect Fit</div><div class="carousel-instructor">Jack Winslade</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/a5i5HjK0pMuOAzaZVXjT2q1ys.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Six Figure Sales Rep</div><div class="carousel-instructor">Paul Daley</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/sFNVT3Ya1p7ECXp4tEmuFf2IfEU.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Pen to Profit</div><div class="carousel-instructor">Luis Berger</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/i2TmZXK5CLwwIHtw7rx5B8hunKs.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Pathway to Profits</div><div class="carousel-instructor">Waqar Asim</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/8kgP2Fofihv9XWavpaUe6p7UQ.jpg" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">One Man Business</div><div class="carousel-instructor">Jonas Arnold, Iman Gadzhi & Alex Moldovanos</div></div>
+            </div>
+            <!-- Duplicates -->
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/ZB0aiasl79XQdMN1uGKJrEoTYc.png" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Web Design Fast Track</div><div class="carousel-instructor">Sam Crawford</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/re3jo4SzRK940fjZJMzHAbdhsE.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">The Winning Store</div><div class="carousel-instructor">Jordan Welch</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/tANvytmqDFwXOAloFjmCy4iLqQ.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">The Perfect Fit</div><div class="carousel-instructor">Jack Winslade</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/a5i5HjK0pMuOAzaZVXjT2q1ys.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Six Figure Sales Rep</div><div class="carousel-instructor">Paul Daley</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/sFNVT3Ya1p7ECXp4tEmuFf2IfEU.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Pen to Profit</div><div class="carousel-instructor">Luis Berger</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/i2TmZXK5CLwwIHtw7rx5B8hunKs.webp" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">Pathway to Profits</div><div class="carousel-instructor">Waqar Asim</div></div>
+            </div>
+            <div class="carousel-card">
+              <img src="https://framerusercontent.com/images/8kgP2Fofihv9XWavpaUe6p7UQ.jpg" alt="">
+              <div class="carousel-overlay"><div class="carousel-title">One Man Business</div><div class="carousel-instructor">Jonas Arnold, Iman Gadzhi & Alex Moldovanos</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="pricing">
+      <div class="container">
+        <div class="pricing-title">Pricing</div>
+        <div class="pricing-wrapper">
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <h3>Starter</h3>
+              <div class="price monthly">$1,499<span>/mo</span></div>
+              <div class="price yearly" style="display:none;">$14,990<span>/yr</span></div>
+              <ul>
+                <li>8–10 premium posts/mo</li>
+                <li>Basic social management</li>
+                <li>Standard Meta ads</li>
+                <li>Basic SEO setup</li>
+              </ul>
+              <button class="btn pricing-btn" data-plan="Starter">Get Started</button>
+            </div>
+            <div class="pricing-card popular">
+              <h3>Growth</h3>
+              <div class="price monthly">$2,999<span>/mo</span></div>
+              <div class="price yearly" style="display:none;">$29,990<span>/yr</span></div>
+              <ul>
+                <li>12–15 premium posts/mo</li>
+                <li>Advanced social + full funnel</li>
+                <li>Cinematic video editing</li>
+                <li>Custom website design</li>
+                <li>Monthly strategy call</li>
+              </ul>
+              <button class="btn pricing-btn" data-plan="Growth">Get Started</button>
+            </div>
+            <div class="pricing-card">
+              <h3>Elite</h3>
+              <div class="price monthly">$4,999<span>/mo</span></div>
+              <div class="price yearly" style="display:none;">$49,990<span>/yr</span></div>
+              <ul>
+                <li>Unlimited premium content</li>
+                <li>Dedicated management + 24/7</li>
+                <li>Unlimited ads & scaling</li>
+                <li>Full website overhaul</li>
+                <li>Weekly calls + manager</li>
+              </ul>
+              <button class="btn pricing-btn" data-plan="Elite">Get Started</button>
+            </div>
+          </div>
+          <div class="pricing-controls">
+            <span>Monthly</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="billing-toggle">
+              <span class="toggle-slider"></span>
+            </label>
+            <span>Yearly <small>(Save ~17%)</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="services">
+      <div class="container">
+        <h2 class="services-title">Our Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon">📱</div>
+            <h3>Social Media Marketing</h3>
+            <p>Expert management of your social channels with premium content creation and engagement strategies to grow your audience and brand presence.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon">🎥</div>
+            <h3>Video Editing & Videography</h3>
+            <p>High-quality cinematic video production and editing tailored for digital platforms to captivate your audience and boost conversions.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon">📈</div>
+            <h3>Meta Ads Management</h3>
+            <p>Advanced ad campaigns on Meta platforms with full funnel optimization to drive targeted traffic and maximize ROI.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon">🖌️</div>
+            <h3>Professional Branding</h3>
+            <p>Comprehensive branding services including logo design, visual identity, and brand strategy to establish a premium market position.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon">🔍</div>
+            <h3>SEO Optimization</h3>
+            <p>Full SEO services to improve search rankings, drive organic traffic, and ensure long-term digital visibility.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon">🛡️</div>
+            <h3>Reputation Management</h3>
+            <p>Proactive monitoring and management of your online reputation to build trust and maintain a positive brand image.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="case-studies">
+      <div class="container">
+        <h2 class="case-title">Case Studies</h2>
+        <div class="case-study">
+          <h3>Elevate Fitness: Digital Growth Transformation</h3>
+          <p>Elevate Fitness, a boutique gym chain, partnered with Clario to revamp their digital presence. Facing stagnant growth and low online engagement, we implemented a comprehensive strategy including custom web design, aggressive Meta ads, premium content creation, and SEO optimization.</p>
+          <p>Our approach started with a complete brand overhaul, creating cinematic videos and social content that highlighted client success stories. We launched targeted ad campaigns across Facebook and Instagram, focusing on local demographics and fitness enthusiasts.</p>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-value">320%</div>
+              <div class="metric-label">Increase in Leads</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value">4.5x</div>
+              <div class="metric-label">ROI on Ads</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value">250%</div>
+              <div class="metric-label">Growth in Followers</div>
+            </div>
+          </div>
+          <p>Within 6 months, Elevate Fitness saw explosive growth, expanding to two new locations. This case demonstrates how our integrated digital strategies deliver measurable results for fitness brands.</p>
+        </div>
+      </div>
+    </section>
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="testimonials-title">What Our Clients Say</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <p class="quote">"Clario's strategies skyrocketed our online presence. Highly recommend!"</p>
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Alexander Reed" class="avatar">
+            <div class="name">Alexander Reed</div>
+            <div class="title">Founder & CEO, Apex Fitness</div>
+          </div>
+          <div class="testimonial-card">
+            <p class="quote">"The team's cinematic video work and branding elevated our entire online presence. We've seen explosive growth in engagement and sales."</p>
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Sophia Chen" class="avatar">
+            <div class="name">Sophia Chen</div>
+            <div class="title">Marketing Director, Luxe Beauty Co.</div>
+          </div>
+          <div class="testimonial-card">
+            <p class="quote">"Clario's aggressive ad management and creative execution took our e-commerce brand to 7-figures. Best investment we've made."</p>
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Marcus Thompson" class="avatar">
+            <div class="name">Marcus Thompson</div>
+            <div class="title">Owner, Prime Gear Store</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="how-we-work">
+      <div class="container">
+        <h2 class="section-title">How We Work</h2>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-number">01</div>
+            <h3>Discovery & Strategy</h3>
+            <p>We dive deep into your business, goals, and audience to craft a tailored growth strategy.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-number">02</div>
+            <h3>Premium Creative</h3>
+            <p>World-class design and cinematic content that captures attention and builds desire.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-number">03</div>
+            <h3>Execution & Scaling</h3>
+            <p>Flawless deployment across platforms with aggressive paid traffic and optimization.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-number">04</div>
+            <h3>Results & Growth</h3>
+            <p>Continuous testing, reporting, and scaling to deliver measurable ROI and dominance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="portfolio">
+      <div class="container">
+        <h2 class="section-title">Websites We've Built</h2>
+        <div class="portfolio-grid">
+          <div class="portfolio-item" data-project="apex">
+            <img src="https://framerusercontent.com/images/O4iYzBWRmqXkyVPfH7v2l8AoHg.webp" alt="Apex Fitness">
+            <div class="portfolio-overlay">
+              <h3>Apex Fitness</h3>
+              <p>Premium gym chain – full brand transformation & 320% lead growth</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-project="luxe">
+            <img src="https://framerusercontent.com/images/mv1LWxnuZeJIKFxNDXE5FkNXAY.webp" alt="Luxe Beauty Co">
+            <div class="portfolio-overlay">
+              <h3>Luxe Beauty Co.</h3>
+              <p>High-end skincare – e-commerce + social domination</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-project="prime">
+            <img src="https://framerusercontent.com/images/Q0S6l267adOU0MXumsTNSHNwpI.webp" alt="Prime Gear Store">
+            <div class="portfolio-overlay">
+              <h3>Prime Gear Store</h3>
+              <p>7-figure e-commerce brand – aggressive scaling</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-project="elite">
+            <img src="https://framerusercontent.com/images/siHWWceRD3erMw1HUsXgWdAkaPw.webp" alt="Elite Coaching">
+            <div class="portfolio-overlay">
+              <h3>Elite Coaching</h3>
+              <p>Personal development – content + ads mastery</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-project="vanguard">
+            <img src="https://framerusercontent.com/images/xr7WcnHog8FjYbbrH2AyAGAbUo.webp" alt="Vanguard Capital">
+            <div class="portfolio-overlay">
+              <h3>Vanguard Capital</h3>
+              <p>Financial advisory firm – premium positioning & lead generation</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-project="nova">
+            <img src="https://framerusercontent.com/images/Lpd6z7tpjuimKzuIDkQ0aTT7qA.webp" alt="Nova Tech">
+            <div class="portfolio-overlay">
+              <h3>Nova Tech</h3>
+              <p>SaaS startup – brand launch & customer acquisition</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-project="summit">
+            <img src="https://framerusercontent.com/images/uAFpbFRsVXPd3YiwYZuSe2uhcBk.webp" alt="Summit Wellness">
+            <div class="portfolio-overlay">
+              <h3>Summit Wellness</h3>
+              <p>Health & wellness brand – community building & sales funnel</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-project="apexpro">
+            <img src="https://framerusercontent.com/images/O4iYzBWRmqXkyVPfH7v2l8AoHg.webp" alt="Apex Pro">
+            <div class="portfolio-overlay">
+              <h3>Apex Pro</h3>
+              <p>Professional athlete coaching – personal brand & course sales</p>
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="container">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <div class="faq-question">What services do you offer?</div>
+            <div class="faq-answer">We provide premium digital growth services including social media marketing, video editing, Meta ads management, professional branding, SEO, and more.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">How long until I see results?</div>
+            <div class="faq-answer">Typically, clients see initial results within 4-6 weeks, with significant growth in 3-6 months depending on the plan and industry.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Do you work with startups?</div>
+            <div class="faq-answer">Yes, we specialize in helping startups and established businesses scale their digital presence effectively.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What is the onboarding process?</div>
+            <div class="faq-answer">Our onboarding includes a discovery call, strategy session, and customized plan implementation within the first week.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Can I cancel anytime?</div>
+            <div class="faq-answer">Yes, all plans are month-to-month with no long-term contracts, though we recommend 3 months minimum for optimal results.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Get in Touch moved here – last section before footer -->
+    <section id="get-in-touch">
+      <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="subtitle">Ready to dominate your market? Let's talk about your vision.</p>
+        <div class="contact-form">
+          <form>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company">
+              </div>
+              <div class="form-group">
+                <label for="budget">Monthly Budget</label>
+                <select id="budget">
+                  <option>$5k - $10k</option>
+                  <option>$10k - $25k</option>
+                  <option>$25k+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row form-group-full">
+              <div class="form-group">
+                <label for="message">Tell us about your project</label>
+                <textarea id="message" required></textarea>
+              </div>
+            </div>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+      <p class="copyright">© 2026 Clario. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="portfolio-lightbox" id="portfolio-lightbox">
+    <div class="lightbox-close" id="lightbox-close">×</div>
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img" id="lightbox-img">
+      <div class="lightbox-info">
+        <h2 id="lightbox-title">Project Title</h2>
+        <div class="client" id="lightbox-client">Client Name</div>
+        <p id="lightbox-desc">Project description goes here.</p>
+      </div>
+    </div>
+  </div>
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <h2>Request a Consultation</h2>
+      <form id="consultation-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="contact">Email or Phone</label>
+          <input type="text" id="contact" name="contact" placeholder="john@example.com or +1234567890" required>
+        </div>
+        <div class="form-group">
+          <label for="service">Interested Service</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Choose a service</option>
+            <option value="Content Creation">Content Creation</option>
+            <option value="Video Editing">Video Editing</option>
+            <option value="Social Media Marketing">Social Media Marketing</option>
+            <option value="Meta Ads Management">Meta Ads Management</option>
+            <option value="Professional Branding">Professional Branding</option>
+          </select>
+        </div>
+        <button type="submit">Submit Request</button>
+      </form>
+    </div>
+  </div>
+  <div class="thankyou-overlay" id="thankyou-overlay">
+    <div class="thankyou" id="thankyou">
+      <h2>Thank You</h2>
+      <p>We have received your request.<br>We will contact you soon.</p>
+      <div class="close-btn" id="close-thankyou">Close</div>
+    </div>
+  </div>
+  <!-- Chatbot -->
+  <button class="chat-button" id="chat-button">💬</button>
+  <div class="chat-modal" id="chat-modal">
+    <div class="chat-header">Clario Chatbot</div>
+    <div class="chat-body" id="chat-body">
+      <div class="chat-message bot">Hello! How can I help you today?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chat-input" placeholder="Type your message...">
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script>
+    // LENIS SMOOTH SCROLLING
+    const lenis = new Lenis({
+      duration: 1.6,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 0.8,
+      smoothTouch: false,
+      touchMultiplier: 1.5,
+      infinite: false,
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    // GSAP + ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on('scroll', ScrollTrigger.update);
+    ScrollTrigger.scrollerProxy(document.documentElement, {
+      scrollTop(value) {
+        return arguments.length ? lenis.scrollTo(value, { immediate: true }) : lenis.scroll;
+      },
+      getBoundingClientRect() {
+        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+      },
+      pinType: document.documentElement.style.transform ? "transform" : "fixed"
+    });
+    // SCROLL ANIMATIONS
+    gsap.from(".hero-text h1", { y: 120, opacity: 0, duration: 1.5, ease: "power4.out", delay: 0.5 });
+    gsap.from(".hero-text .subtitle", { y: 60, opacity: 0, duration: 1.3, ease: "power3.out", delay: 0.9 });
+    gsap.from("#truck-btn", { scale: 0.75, opacity: 0, duration: 1.4, ease: "back.out(1.6)", delay: 1.3 });
+    gsap.utils.toArray(".video-card").forEach((card, i) => {
+      gsap.from(card, {
+        y: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 82%" },
+        delay: i * 0.12
+      });
+    });
+    gsap.utils.toArray([
+      ".about-title", ".featured-title", ".services-title",
+      ".testimonials-title", ".section-title", ".faq-title"
+    ]).forEach(el => {
+      gsap.from(el, {
+        y: 140,
+        opacity: 0,
+        duration: 1.6,
+        ease: "power4.out",
+        scrollTrigger: { trigger: el, start: "top 80%" }
+      });
+    });
+    gsap.utils.toArray(".pricing-card").forEach((card, i) => {
+      gsap.from(card, {
+        y: 90,
+        opacity: 0,
+        duration: 1.3,
+        ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 85%" },
+        delay: i * 0.15
+      });
+    });
+    gsap.utils.toArray(".service-card").forEach((card, i) => {
+      gsap.from(card, {
+        y: 70,
+        scale: 0.94,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 88%" },
+        delay: i * 0.1
+      });
+    });
+    gsap.utils.toArray(".testimonial-card").forEach((card, i) => {
+      gsap.from(card, {
+        y: 80,
+        opacity: 0,
+        duration: 1.3,
+        ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 85%" },
+        delay: i * 0.14
+      });
+    });
+    gsap.utils.toArray(".portfolio-item").forEach((item, i) => {
+      gsap.from(item, {
+        y: 140,
+        scale: 0.94,
+        opacity: 0,
+        duration: 1.6,
+        ease: "power4.out",
+        scrollTrigger: { trigger: item, start: "top 82%" },
+        delay: i * 0.08
+      });
+    });
+    gsap.utils.toArray(".process-step").forEach((step, i) => {
+      gsap.from(step, {
+        y: 100,
+        opacity: 0,
+        duration: 1.3,
+        ease: "power3.out",
+        scrollTrigger: { trigger: step, start: "top 85%" },
+        delay: i * 0.15
+      });
+    });
+    gsap.from(".contact-form", {
+      y: 120,
+      opacity: 0,
+      duration: 1.6,
+      ease: "power4.out",
+      scrollTrigger: { trigger: "#get-in-touch", start: "top 70%" }
+    });
+    // PRELOADER
+    window.addEventListener('load', () => {
+      document.getElementById('preloader').classList.add('hidden');
+    });
+    // THEME TOGGLE
+    const themeToggle = document.getElementById('theme-toggle');
+    const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+    const body = document.body;
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    body.setAttribute('data-theme', currentTheme);
+    function updateToggleIcon(theme) {
+      const icon = theme === 'dark' ? '☀️' : '🌙';
+      themeToggle.textContent = icon;
+      if (mobileThemeToggle) mobileThemeToggle.textContent = icon;
+    }
+    updateToggleIcon(currentTheme);
+    function toggleTheme() {
+      const newTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateToggleIcon(newTheme);
+    }
+    themeToggle.addEventListener('click', toggleTheme);
+    if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+    // BACK TO TOP
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 600) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    // TRUCK BUTTON ANIMATION
+    $(document).ready(function() {
+      $('.order').click(function (e) {
+        let button = $(this);
+        if (!button.hasClass('animate')) {
+          button.addClass('animate');
+          setTimeout(() => {
+            button.removeClass('animate');
+          }, 4000);
+        }
+      });
+    });
+    // CONSULTATION MODAL + THANK YOU
+    const modalOverlay = document.getElementById('modal-overlay');
+    const truckBtn = document.getElementById('truck-btn');
+    const thankyouOverlay = document.getElementById('thankyou-overlay');
+    const closeThankyou = document.getElementById('close-thankyou');
+    truckBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      truckBtn.classList.add('animate');
+      setTimeout(() => {
+        modalOverlay.classList.add('active');
+      }, 3500);
+    });
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('active');
+        truckBtn.classList.remove('animate');
+      }
+    });
+    document.getElementById('consultation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      modalOverlay.classList.remove('active');
+      thankyouOverlay.classList.add('active');
+      truckBtn.classList.remove('animate');
+    });
+    closeThankyou.addEventListener('click', () => {
+      thankyouOverlay.classList.remove('active');
+    });
+    thankyouOverlay.addEventListener('click', (e) => {
+      if (e.target === thankyouOverlay) {
+        thankyouOverlay.classList.remove('active');
+      }
+    });
+    // BILLING TOGGLE
+    const billingToggle = document.getElementById('billing-toggle');
+    billingToggle.addEventListener('change', function() {
+      document.querySelectorAll('.price.monthly, .price.yearly').forEach(el => {
+        el.style.display = this.checked
+          ? (el.classList.contains('yearly') ? 'block' : 'none')
+          : (el.classList.contains('monthly') ? 'block' : 'none');
+      });
+    });
+    // PRICING BUTTONS OPEN MODAL
+    document.querySelectorAll('.pricing-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        modalOverlay.classList.add('active');
+      });
+    });
+    // MOBILE MENU
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('active');
+    });
+    // FAQ ACCORDION
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+    // PORTFOLIO LIGHTBOX
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    const lightbox = document.getElementById('portfolio-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxClient = document.getElementById('lightbox-client');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const projects = {
+      apex: { title: "Apex Fitness", client: "Premium gym chain", desc: "We completely transformed Apex Fitness digital presence...", img: "https://framerusercontent.com/images/O4iYzBWRmqXkyVPfH7v2l8AoHg.webp" },
+      luxe: { title: "Luxe Beauty Co.", client: "High-end skincare brand", desc: "Complete e-commerce rebuild...", img: "https://framerusercontent.com/images/mv1LWxnuZeJIKFxNDXE5FkNXAY.webp" },
+      prime: { title: "Prime Gear Store", client: "Premium fitness equipment", desc: "From unknown brand to 7-figure...", img: "https://framerusercontent.com/images/Q0S6l267adOU0MXumsTNSHNwpI.webp" },
+      elite: { title: "Elite Coaching", client: "High-ticket coaching program", desc: "Built a premium personal development brand...", img: "https://framerusercontent.com/images/siHWWceRD3erMw1HUsXgWdAkaPw.webp" },
+      vanguard: { title: "Vanguard Capital", client: "Financial advisory firm", desc: "Premium positioning for a high-end financial...", img: "https://framerusercontent.com/images/xr7WcnHog8FjYbbrH2AyAGAbUo.webp" },
+      nova: { title: "Nova Tech", client: "SaaS startup", desc: "Brand launch for innovative SaaS platform...", img: "https://framerusercontent.com/images/Lpd6z7tpjuimKzuIDkQ0aTT7qA.webp" },
+      summit: { title: "Summit Wellness", client: "Health & wellness brand", desc: "Community-driven wellness brand...", img: "https://framerusercontent.com/images/uAFpbFRsVXPd3YiwYZuSe2uhcBk.webp" },
+      apexpro: { title: "Apex Pro", client: "Professional athlete coaching", desc: "Personal brand for elite athlete...", img: "https://framerusercontent.com/images/O4iYzBWRmqXkyVPfH7v2l8AoHg.webp" }
+    };
+    portfolioItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const projectKey = item.getAttribute('data-project');
+        const project = projects[projectKey];
+        lightboxImg.src = project.img;
+        lightboxTitle.textContent = project.title;
+        lightboxClient.textContent = project.client;
+        lightboxDesc.textContent = project.desc;
+        lightbox.classList.add('active');
+      });
+    });
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+    // CHATBOT
+    const chatButton = document.getElementById('chat-button');
+    const chatModal = document.getElementById('chat-modal');
+    const chatBody = document.getElementById('chat-body');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    chatButton.addEventListener('click', () => {
+      chatModal.classList.toggle('active');
+    });
+    function addMessage(text, type) {
+      const message = document.createElement('div');
+      message.classList.add('chat-message', type);
+      message.textContent = text;
+      chatBody.appendChild(message);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    function getBotResponse(userMessage) {
+      const msg = userMessage.toLowerCase();
+      if (msg.includes('pricing') || msg.includes('cost') || msg.includes('plans')) {
+        return 'Our pricing plans are:\n- Starter: $1,499/month\n- Growth: $2,999/month\n- Elite: $4,999/month\nFor more details, visit the Pricing section.';
+      } else if (msg.includes('services') || msg.includes('offer') || msg.includes('what do you do')) {
+        return 'We offer Social Media Marketing, Video Editing & Videography, Meta Ads Management, Professional Branding, SEO Optimization, and Reputation Management.';
+      } else if (msg.includes('contact') || msg.includes('get in touch') || msg.includes('book')) {
+        return 'You can request a consultation via the button in the hero section or use the Get in Touch form. Email us at info@clario.com.';
+      } else if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey')) {
+        return 'Hello! How can I assist you today?';
+      } else {
+        return "Sorry, I don't understand that query. Please try asking about pricing, services, or contact. Or book a call for more details.";
+      }
+    }
+    chatSend.addEventListener('click', () => {
+      const userMessage = chatInput.value.trim();
+      if (userMessage) {
+        addMessage(userMessage, 'user');
+        chatInput.value = '';
+        setTimeout(() => {
+          const botResponse = getBotResponse(userMessage);
+          addMessage(botResponse, 'bot');
+        }, 500);
+      }
+    });
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        chatSend.click();
+      }
+    });
+  </script>
+</body>
+</html>
